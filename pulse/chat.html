@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse — Chat</title>
+    <link rel="stylesheet" href="css/pulse.css" />
+</head>
+
+<body class="chat-page">
+
+    <!-- Chat Header -->
+    <div class="chat-header">
+        <button class="back-btn" onclick="history.back()">←</button>
+        <div id="chat-avatar" class="avatar avatar-sm"></div>
+        <div class="chat-user-info">
+            <div class="chat-user-name" id="chat-partner-name">—</div>
+            <div class="chat-status">
+                <div class="status-dot"></div>Anonymous Chat
+            </div>
+        </div>
+        <button class="nav-btn" id="info-btn" onclick="toggleInfo()" title="Match info">ℹ️</button>
+    </div>
+
+    <!-- Match info panel (hidden by default) -->
+    <div class="card" id="info-panel"
+        style="margin:8px 16px;display:none;border-color:var(--border);transition:all 0.3s;">
+        <div class="section-label mb-md">Match Info</div>
+        <div id="info-content" style="font-size:13px;color:var(--text-secondary);line-height:1.8;"></div>
+    </div>
+
+    <!-- Anonymity banner -->
+    <div class="anon-banner">🔒 Anonymous Chat — Share only what you choose to.</div>
+
+    <!-- Messages area -->
+    <div class="chat-messages" id="chat-messages">
+        <div class="loader">
+            <div class="loader-spin"></div>Loading conversation…
+        </div>
+    </div>
+
+    <!-- Input area -->
+    <div class="chat-input-area">
+        <input class="chat-input" id="chat-text" type="text" placeholder="Type something real…" maxlength="1000"
+            autocomplete="off" />
+        <button class="chat-send" id="send-btn" onclick="sendMsg()">➤</button>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+
+</html>

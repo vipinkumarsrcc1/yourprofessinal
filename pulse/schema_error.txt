@@ -1,0 +1,31 @@
+﻿Invoke-RestMethod : 
+{"message":"Expected 
+',' or '}' after 
+property value in JSON 
+at position 129 (line 
+3 column 110)"}
+At C:\Users\Arvind\Down
+loads\New folder (3)\pu
+lse\get_supabase_info.p
+s1:15 char:15
++ ...   $result = 
+Invoke-RestMethod -Uri 
+"https://api.supabase.c
+om/v1/proje ...
++                 ~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~
+    + CategoryInfo     
+         : InvalidOpe  
+  ration: (System.Ne   
+ t.HttpWebRequest:H    
+ttpWebRequest) [In    
+voke-RestMethod],     
+WebException
+    + FullyQualifiedEr 
+   rorId : WebCmdletW  
+  ebResponseExceptio   
+ n,Microsoft.PowerS    
+hell.Commands.Invo    
+keRestMethodComman    d

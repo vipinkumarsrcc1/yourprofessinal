@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse — Discover</title>
+    <link rel="stylesheet" href="css/pulse.css" />
+</head>
+
+<body class="discover-page">
+
+    <!-- Header -->
+    <div class="discover-header">
+        <span style="font-size:22px;">⚡</span>
+        <span class="serif" style="font-size:20px;font-weight:700;">Discover</span>
+        <button class="nav-btn" onclick="location.href='profile.html'" title="My Profile">👤</button>
+    </div>
+
+    <!-- Main content area -->
+    <div class="discover-content" id="discover-main">
+        <!-- Loader -->
+        <div class="loader" id="discover-loader">
+            <div class="loader-spin"></div>Finding your matches…
+        </div>
+
+        <!-- Profile card (rendered by JS) -->
+        <div id="card-wrap" class="hidden">
+            <div class="profile-stack">
+                <div class="profile-card animate-scale-in" id="profile-card">
+
+                    <div class="profile-card-header">
+                        <div id="card-avatar" class="avatar avatar-xl" style="margin:0 auto;"></div>
+                        <div id="card-chip" style="margin-top:12px;"></div>
+                        <div class="profile-name" id="card-name"></div>
+                        <div class="profile-meta" id="card-meta"></div>
+                    </div>
+
+                    <div class="profile-card-body">
+                        <!-- Compatibility -->
+                        <div class="profile-section">
+                            <div class="section-label">Compatibility</div>
+                            <div class="compat-block">
+                                <div class="compat-score" id="card-compat-score">--</div>
+                                <div style="flex:1;">
+                                    <div class="compat-bar-wrap">
+                                        <div class="compat-bar" id="card-compat-bar" style="width:0%"></div>
+                                    </div>
+                                    <div class="text-xs text-muted" id="card-shared-interests" style="margin-top:4px;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- About -->
+                        <div class="profile-section">
+                            <div class="section-label">About</div>
+                            <p class="profile-bio" id="card-about"></p>
+                        </div>
+
+                        <!-- Looking for -->
+                        <div class="profile-section">
+                            <div class="section-label">Looking For</div>
+                            <p class="profile-bio" id="card-looking"></p>
+                        </div>
+
+                        <!-- Shared interests chips -->
+                        <div class="profile-section">
+                            <div class="section-label">Shared Interests</div>
+                            <div class="interests-row" id="card-interests"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Queue dots -->
+            <div class="queue-dots" id="queue-dots"></div>
+
+            <!-- Action buttons -->
+            <div class="action-row">
+                <button class="action-btn-pass" id="pass-btn" onclick="handleSwipe('pass')" title="Pass">✕</button>
+                <button class="action-btn-connect" id="connect-btn" onclick="handleSwipe('connect')"
+                    title="Connect">⚡</button>
+            </div>
+            <p class="text-xs text-muted text-center" style="margin-top:4px;">✕ Pass &nbsp;&nbsp;·&nbsp;&nbsp; ⚡ Connect
+            </p>
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-state hidden" id="discover-empty">
+            <div class="empty-icon">🌌</div>
+            <div class="empty-title">You've Seen Everyone</div>
+            <p class="empty-desc">You've gone through all available profiles. Check back soon — new people join every
+                day.</p>
+            <a href="matches.html" class="btn btn-primary">See Your Matches ⚡</a>
+        </div>
+    </div>
+
+    <!-- Match celebration modal -->
+    <div class="match-overlay hidden" id="match-modal">
+        <div class="match-modal">
+            <div class="match-avatars">
+                <div class="avatar avatar-md" id="match-my-avatar"></div>
+                <svg class="match-ekg" viewBox="0 0 60 24" fill="none">
+                    <path d="M0 12 L12 12 L16 4 L20 20 L24 12 L36 12" stroke="url(#ekg-g)" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <animate attributeName="stroke-dasharray" values="0 120;120 0" dur="0.8s" fill="freeze" />
+                    </path>
+                    <defs>
+                        <linearGradient id="ekg-g" x1="0" y1="0" x2="36" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#7C3AED" />
+                            <stop offset="1" stop-color="#E879A0" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="avatar avatar-md" id="match-their-avatar"></div>
+            </div>
+            <div class="match-title">It's a Pulse! ⚡</div>
+            <p class="match-sub">You and <strong id="match-their-name"></strong> have connected.</p>
+            <div class="match-stats">
+                <span id="match-shared-count">?</span> shared interests · <span id="match-compat">?</span>% compatible
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <button class="btn btn-primary btn-block" id="match-chat-btn">Start a Conversation →</button>
+                <button class="btn btn-ghost btn-block" onclick="closeMatchModal()">Keep Discovering</button>
+            </div>
+            <p class="match-hint">🔒 Remember — no personal info needed. Ever.</p>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a class="bottom-nav-item active" href="discover.html"><span class="nav-icon">🔍</span>Discover</a>
+        <a class="bottom-nav-item" href="matches.html"><span class="nav-icon">⚡</span>Pulses</a>
+        <a class="bottom-nav-item" href="profile.html"><span class="nav-icon">👤</span>Profile</a>
+    </nav>
+
+    <script src="js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/discover.js"></script>
+</body>
+
+</html>

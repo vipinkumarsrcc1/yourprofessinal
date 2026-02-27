@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse — My Profile</title>
+    <link rel="stylesheet" href="css/pulse.css" />
+</head>
+
+<body class="page" style="padding-bottom:80px;">
+
+    <div class="nav-bar">
+        <div class="nav-logo">
+            <div class="nav-logo-icon">⚡</div>Pulse
+        </div>
+        <button class="nav-btn" onclick="signOut()">Sign Out</button>
+    </div>
+
+    <div class="page-content">
+        <!-- Profile header -->
+        <div class="profile-header" style="padding:24px 0 20px;">
+            <div class="avatar avatar-xl" id="my-avatar" style="margin:0 auto;"></div>
+            <div class="my-codename" id="my-codename">Loading…</div>
+            <div style="font-size:13px;color:var(--text-secondary);" id="my-role-industry"></div>
+            <div class="profile-stats">
+                <div class="stat-block">
+                    <div class="stat-num" id="stat-matches">—</div>
+                    <div class="stat-lbl">Pulses</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-num" id="stat-interests">—</div>
+                    <div class="stat-lbl">Interests</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-num" id="stat-exp">—</div>
+                    <div class="stat-lbl">Yrs Exp</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit sections -->
+        <div id="profile-edit" class="hidden" style="display:flex;flex-direction:column;gap:20px;padding-top:16px;">
+
+            <!-- About -->
+            <div class="card card-glow">
+                <div class="section-label mb-md">💬 About Me</div>
+                <textarea class="form-textarea" id="edit-about" maxlength="300"></textarea>
+                <div class="char-count mt-sm"><span id="about-count">0</span>/300</div>
+            </div>
+
+            <!-- Looking for -->
+            <div class="card card-glow">
+                <div class="section-label mb-md">🔭 Looking For</div>
+                <textarea class="form-textarea" id="edit-looking" maxlength="250"></textarea>
+                <div class="char-count mt-sm"><span id="looking-count">0</span>/250</div>
+            </div>
+
+            <!-- Interests display -->
+            <div class="card card-glow">
+                <div class="section-label mb-md">✨ Interests</div>
+                <div class="interests-grid" id="my-interests"></div>
+                <button class="btn btn-ghost" style="margin-top:12px;width:100%;font-size:13px;"
+                    onclick="location.href='onboarding.html'">Edit Full Profile</button>
+            </div>
+
+            <!-- Save button -->
+            <button class="btn btn-primary btn-block" id="save-btn" onclick="saveProfile()">Save Changes</button>
+
+            <!-- Danger zone -->
+            <div class="card" style="border-color:rgba(239,68,68,0.2);">
+                <div class="section-label mb-md" style="color:var(--red);">Account</div>
+                <button class="btn btn-ghost btn-block" onclick="signOut()"
+                    style="border-color:rgba(239,68,68,0.3);color:var(--red);font-size:13px;">Sign Out of Pulse</button>
+            </div>
+        </div>
+
+        <div class="loader" id="profile-loader">
+            <div class="loader-spin"></div>Loading profile…
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a class="bottom-nav-item" href="discover.html"><span class="nav-icon">🔍</span>Discover</a>
+        <a class="bottom-nav-item" href="matches.html"><span class="nav-icon">⚡</span>Pulses</a>
+        <a class="bottom-nav-item active" href="profile.html"><span class="nav-icon">👤</span>Profile</a>
+    </nav>
+
+    <script src="js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

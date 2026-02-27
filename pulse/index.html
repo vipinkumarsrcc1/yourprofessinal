@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Connect Beyond the Surface</title>
+  <meta name="description" content="Pulse is where working professionals connect anonymously — no photos, no pretense. Just words, ideas, and real chemistry." />
+  <link rel="stylesheet" href="css/pulse.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav-bar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    Pulse
+  </div>
+  <button class="btn btn-ghost" style="padding:10px 20px;font-size:14px;" onclick="location.href='onboarding.html'" id="nav-cta">Get Started</button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-badge animate-fade-in">⚡ For Working Professionals</div>
+
+  <h1 class="hero-title animate-slide-up delay-1">Connect Beyond<br/>the Surface</h1>
+
+  <p class="hero-subtitle animate-slide-up delay-2">
+    Where professionals meet — anonymously, authentically.<br/>
+    No photos. No pretense. Just words that matter.
+  </p>
+
+  <!-- Abstract SVG graphic -->
+  <div class="hero-graphic animate-scale-in delay-3">
+    <svg width="200" height="80" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="36" fill="url(#g1)" opacity="0.9"/>
+      <circle cx="160" cy="40" r="36" fill="url(#g2)" opacity="0.9"/>
+      <text x="40" y="46" text-anchor="middle" fill="white" font-size="18" font-weight="700" font-family="Playfair Display, serif">CF</text>
+      <text x="160" y="46" text-anchor="middle" fill="white" font-size="18" font-weight="700" font-family="Playfair Display, serif">MR</text>
+      <!-- EKG line connecting avatars -->
+      <path d="M76 40 L90 40 L96 24 L102 56 L108 40 L124 40" stroke="url(#g3)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="stroke-dasharray" values="0 200;200 0" dur="1.8s" begin="0.8s" fill="freeze"/>
+      </path>
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7C3AED"/>
+          <stop offset="100%" stop-color="#A78BFA"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E879A0"/>
+          <stop offset="100%" stop-color="#F9A8D4"/>
+        </linearGradient>
+        <linearGradient id="g3" x1="76" y1="0" x2="124" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#7C3AED"/>
+          <stop offset="100%" stop-color="#E879A0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="hero-pills animate-slide-up delay-4">
+    <span class="chip">🔒 Identity-Masked</span>
+    <span class="chip">💬 Text-Only Matching</span>
+    <span class="chip chip-rose">👔 Professionals Only</span>
+  </div>
+
+  <button class="btn btn-primary animate-glow animate-slide-up delay-5" onclick="location.href='onboarding.html'" style="font-size:16px;padding:16px 40px;">
+    Find Your Pulse →
+  </button>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features">
+  <h2 class="features-title">Why Pulse is Different</h2>
+
+  <div class="feature-card animate-slide-up">
+    <div class="feature-icon">🎭</div>
+    <div class="feature-title">No Photos, Ever</div>
+    <p class="feature-desc">We removed photos entirely. You're matched on what you think, what you love, and how you write. Looks don't get a seat at this table.</p>
+  </div>
+
+  <div class="feature-card animate-slide-up delay-1">
+    <div class="feature-icon">⚡</div>
+    <div class="feature-title">Compatibility That Actually Means Something</div>
+    <p class="feature-desc">Our algorithm weights your interests, industry, and life-stage experience. The result: matches that spark real conversation from message one.</p>
+  </div>
+
+  <div class="feature-card animate-slide-up delay-2">
+    <div class="feature-icon">🔒</div>
+    <div class="feature-title">You're a Codename, Not a Profile</div>
+    <p class="feature-desc">You are <em>CrypticFalcon_PM</em> or <em>SilentArchitect</em>. Your real identity stays yours until you choose otherwise — and we never force that moment.</p>
+  </div>
+
+  <div class="feature-card animate-slide-up delay-3">
+    <div class="feature-icon">💬</div>
+    <div class="feature-title">Share What You Choose</div>
+    <p class="feature-desc">Pulse has no "send number" button by design. If you want to share contact info, do it organically in conversation — just like in real life.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-bar">
+  <p>⚡ Pulse · Anonymous Professional Connections · <a href="onboarding.html" style="color:var(--violet-light)">Join Now</a></p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script>
+  // If user is already logged in with a profile, redirect to discover
+  (async () => {
+    const session = await getSession();
+    if (session) {
+      const { data: profile } = await getProfile(session.user.id);
+      if (profile?.onboarding_complete) {
+        window.location.href = 'discover.html';
+      }
+    }
+  })();
+</script>
+</body>
+</html>

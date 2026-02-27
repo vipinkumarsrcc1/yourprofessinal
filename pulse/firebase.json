@@ -1,0 +1,10 @@
+{
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Pulse",
+        "supportEmail": "vipin.45454545@gmail.com"
+      }
+    }
+  }
+}
